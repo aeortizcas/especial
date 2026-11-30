@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cindy · Feliz Cumpleaños</title>
+  <meta name="description" content="Un pequeño altar para celebrar a Cindy: fotógrafa, metalera y una persona increíble.">
+  <meta property="og:title" content="Cindy · Feliz Cumpleaños 🖤">
+  <meta property="og:description" content="Fotógrafa, metalera y una persona increíble.">
+  <meta property="og:image" content="fotos/foto_16.jpg">
+  <meta name="theme-color" content="#050505">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Portal de entrada -->
+  <div id="portal" class="portal">
+    <div class="portal__inner">
+      <p class="portal__small">Una invocación para</p>
+      <h1 class="portal__name">Cindy</h1>
+      <button id="enter" class="btn btn--blood">
+        <span>Encender la vela</span>
+      </button>
+      <p class="portal__hint">🔊 con sonido</p>
+    </div>
+  </div>
+
+  <canvas id="ash"></canvas>
+
+  <button id="soundToggle" class="sound" aria-label="Sonido">
+    <span class="sound__bars"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <nav class="nav">
+    <a href="#altar">Altar</a>
+    <a href="#virtudes">Virtudes</a>
+    <a href="#galeria">Su mirada</a>
+    <a href="#setlist">Setlist</a>
+    <a href="#pastel">Pastel</a>
+    <a href="#carta">Carta</a>
+  </nav>
+
+  <!-- HERO -->
+  <header id="altar" class="hero">
+    <div class="hero__moon"></div>
+    <div class="hero__mountains">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#0b0b0d" d="M0,256 L120,170 L200,220 L320,90 L420,200 L520,140 L640,240 L760,60 L860,190 L960,130 L1080,230 L1200,110 L1320,210 L1440,150 L1440,320 L0,320Z"/>
+        <path fill="#050505" d="M0,300 L160,230 L280,280 L400,200 L560,290 L700,220 L840,295 L980,210 L1120,285 L1260,225 L1440,280 L1440,320 L0,320Z"/>
+      </svg>
+    </div>
+    <div class="hero__content">
+      <p class="hero__pre reveal">Desde las sombras más profundas del norte…</p>
+      <h1 class="hero__title" data-text="Cindy">Cindy</h1>
+      <p class="hero__sub reveal">✠ Feliz Cumpleaños ✠</p>
+      <p class="hero__tag reveal">Fotógrafa de almas · Guardiana del riff · Persona extraordinaria</p>
+      <div class="hero__portrait reveal">
+        <img src="fotos/foto_16.jpg" alt="Cindy">
+        <span class="hero__portrait-frame"></span>
+      </div>
+    </div>
+    <a href="#virtudes" class="scroll-down" aria-label="Bajar">
+      <span></span>
+    </a>
+  </header>
+
+  <!-- INVOCACIÓN -->
+  <section class="section intro">
+    <div class="container narrow">
+      <div class="divider">✦ ✠ ✦</div>
+      <p class="intro__text reveal">
+        Hay personas que pasan por la vida en silencio,
+        y hay otras que llegan como un <em>blast beat</em>:
+        intensas, auténticas, imposibles de ignorar.
+        <strong>Cindy</strong> es de esas.
+        Lleva la oscuridad en la música y la luz en el corazón.
+      </p>
+    </div>
+  </section>
+
+  <!-- VIRTUDES -->
+  <section id="virtudes" class="section">
+    <div class="container">
+      <h2 class="title reveal"><span>Las Virtudes</span></h2>
+      <p class="subtitle reveal">Pasa el cursor (o toca) cada runa para revelar su poder</p>
+
+      <div class="runes">
+        <article class="rune reveal" tabindex="0">
+          <div class="rune__inner">
+            <div class="rune__front"><span class="rune__glyph">ᚲ</span><h3>Corazón</h3></div>
+            <div class="rune__back"><h3>Corazón enorme</h3><p>Es de las que escuchan de verdad, de las que aparecen cuando más se necesita. Una excelente persona, sin adornos.</p></div>
+          </div>
+        </article>
+        <article class="rune reveal" tabindex="0">
+          <div class="rune__inner">
+            <div class="rune__front"><span class="rune__glyph">ᛟ</span><h3>Mirada</h3></div>
+            <div class="rune__back"><h3>Ojo de artista</h3><p>Ve belleza donde otros solo ven piedra, niebla o humo de escenario. Sus fotos lo demuestran.</p></div>
+          </div>
+        </article>
+        <article class="rune reveal" tabindex="0">
+          <div class="rune__inner">
+            <div class="rune__front"><span class="rune__glyph">ᛉ</span><h3>Metal</h3></div>
+            <div class="rune__back"><h3>Alma de black metal</h3><p>Corpse paint en el espíritu, cuernos arriba siempre. Primera fila, voz ronca al día siguiente.</p></div>
+          </div>
+        </article>
+        <article class="rune reveal" tabindex="0">
+          <div class="rune__inner">
+            <div class="rune__front"><span class="rune__glyph">ᚱ</span><h3>Camino</h3></div>
+            <div class="rune__back"><h3>Espíritu viajero</h3><p>Volcanes, cuevas, cascadas, mares turquesa. Si hay un camino, ella lo explora.</p></div>
+          </div>
+        </article>
+        <article class="rune reveal" tabindex="0">
+          <div class="rune__inner">
+            <div class="rune__front"><span class="rune__glyph">ᛏ</span><h3>Lealtad</h3></div>
+            <div class="rune__back"><h3>Amiga leal</h3><p>Una amistad con ella es como un buen disco: se vuelve mejor con cada vuelta.</p></div>
+          </div>
+        </article>
+        <article class="rune reveal" tabindex="0">
+          <div class="rune__inner">
+            <div class="rune__front"><span class="rune__glyph">ᛊ</span><h3>Auténtica</h3></div>
+            <div class="rune__back"><h3>Siempre ella misma</h3><p>No sigue modas: las ignora con estilo. Tiene una personalidad tan fuerte como un riff en afinación baja.</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTADORES -->
+  <section class="section stats">
+    <div class="container stats__grid">
+      <div class="stat reveal"><span class="stat__num" data-count="27">0</span><span class="stat__label">fotos en este altar</span></div>
+      <div class="stat reveal"><span class="stat__num" data-count="666">0</span><span class="stat__label">riffs por minuto en su corazón</span></div>
+      <div class="stat reveal"><span class="stat__num" data-count="100">0</span><span class="stat__label">% buena persona</span></div>
+      <div class="stat reveal"><span class="stat__num infinity">∞</span><span class="stat__label">razones para celebrarla</span></div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="section">
+    <div class="container">
+      <h2 class="title reveal"><span>A través de su mirada</span></h2>
+      <p class="subtitle reveal">Fotografías hechas por Cindy. Toca cualquiera para verla en grande.</p>
+
+      <div class="filters reveal">
+        <button class="filter active" data-filter="all">Todas</button>
+        <button class="filter" data-filter="escenario">🤘 Escenario</button>
+        <button class="filter" data-filter="caminos">⛰ Caminos</button>
+        <button class="filter" data-filter="piedra">🕯 Piedra y memoria</button>
+      </div>
+
+      <div id="gallery" class="gallery"></div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Cerrar">✕</button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Anterior">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__next" aria-label="Siguiente">›</button>
+  </div>
+
+  <!-- SETLIST -->
+  <section id="setlist" class="section setlist-section">
+    <div class="container">
+      <div class="poster reveal">
+        <p class="poster__top">Gira mundial · MMXXVI</p>
+        <h2 class="poster__band">Cindy</h2>
+        <p class="poster__tour">— Otra Vuelta al Sol Tour —</p>
+        <p class="poster__presents">con la participación especial de todas las personas que la quieren</p>
+        <ol class="setlist">
+          <li><span>I.</span> Intro: Despertar entre volcanes</li>
+          <li><span>II.</span> Himno a la amistad verdadera</li>
+          <li><span>III.</span> Bajo la luz de los reflectores</li>
+          <li><span>IV.</span> Niebla sobre la catedral</li>
+          <li><span>V.</span> Cascadas de un corazón noble</li>
+          <li><span>VI.</span> Cuernos arriba hasta el amanecer</li>
+          <li><span>VII.</span> El obturador que captura el alma</li>
+          <li class="encore"><span>Encore</span> Feliz cumpleaños <em>(versión black metal)</em></li>
+        </ol>
+        <p class="poster__foot">Entrada: un abrazo · Dress code: negro absoluto</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASTEL -->
+  <section id="pastel" class="section">
+    <div class="container narrow center">
+      <h2 class="title reveal"><span>El ritual</span></h2>
+      <p class="subtitle reveal">Pide un deseo y apaga las velas (haz clic en cada llama)</p>
+
+      <div class="cake reveal" id="cake">
+        <div class="candles" id="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="cake__layer cake__layer--top"><span>✠ CINDY ✠</span></div>
+        <div class="cake__layer cake__layer--mid"></div>
+        <div class="cake__layer cake__layer--bottom"></div>
+        <div class="cake__plate"></div>
+      </div>
+      <p id="wish" class="wish">Que todos tus deseos se cumplan, que nunca falten conciertos, caminos por recorrer ni gente que te quiera tanto como tú mereces. 🖤</p>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section id="carta" class="section letter-section">
+    <div class="container narrow">
+      <div class="letter reveal">
+        <span class="letter__seal">C</span>
+        <h2>Querida Cindy:</h2>
+        <p>Hoy el mundo celebra que existes, y no es para menos. Eres de esas personas que hacen que todo valga la pena: la que se ríe fuerte, la que escucha bonito, la que no tiene miedo de ser exactamente quien es.</p>
+        <p>Tus fotos dicen mucho de ti: sabes encontrar la luz entre la niebla, la belleza en una ruina, la magia en un escenario lleno de humo rojo. Así también eres con la gente: ves lo mejor de cada quien.</p>
+        <p>Que este nuevo año te traiga más volcanes por subir, más mares turquesa, más bandas en primera fila y más momentos que merezcan ser fotografiados. Y que nunca, nunca te falte el metal.</p>
+        <p>Gracias por ser tan buena persona y tan buena amiga.</p>
+        <p class="letter__sign">¡Feliz cumpleaños! 🤘🖤<br><span>— Con cariño, Ari</span></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Hecho a mano, con cariño y a todo volumen · <span class="footer__horns">🤘</span></p>
+    <p class="footer__small">Todas las fotografías son obra de Cindy.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
