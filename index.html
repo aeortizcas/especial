@@ -13,13 +13,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fiesta.css">
 </head>
 <body>
 
   <!-- Portal de entrada -->
   <div id="portal" class="portal">
     <div class="portal__inner">
-      <p class="portal__small">Una invocación para</p>
+      <p class="portal__small">Una invocación sinfónica para</p>
       <h1 class="portal__name">Cindy</h1>
       <button id="enter" class="btn btn--blood">
         <span>Encender la vela</span>
@@ -29,6 +30,7 @@
   </div>
 
   <canvas id="ash"></canvas>
+  <div id="balloons" class="balloons" aria-hidden="true"></div>
 
   <button id="soundToggle" class="sound" aria-label="Sonido">
     <span class="sound__bars"><i></i><i></i><i></i><i></i></span>
@@ -37,29 +39,54 @@
   <nav class="nav">
     <a href="#altar">Altar</a>
     <a href="#virtudes">Virtudes</a>
+    <a href="#fortalezas">Fortalezas</a>
     <a href="#galeria">Su mirada</a>
     <a href="#setlist">Setlist</a>
     <a href="#pastel">Pastel</a>
+    <a href="#regalo">Regalo</a>
     <a href="#carta">Carta</a>
   </nav>
 
   <!-- HERO -->
   <header id="altar" class="hero">
     <div class="hero__moon"></div>
+    <div class="lightning" id="lightning"></div>
+    <div class="garland" id="garland" aria-label="Feliz cumpleaños"></div>
     <div class="hero__mountains">
-      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <path fill="#0b0b0d" d="M0,256 L120,170 L200,220 L320,90 L420,200 L520,140 L640,240 L760,60 L860,190 L960,130 L1080,230 L1200,110 L1320,210 L1440,150 L1440,320 L0,320Z"/>
-        <path fill="#050505" d="M0,300 L160,230 L280,280 L400,200 L560,290 L700,220 L840,295 L980,210 L1120,285 L1260,225 L1440,280 L1440,320 L0,320Z"/>
+        <!-- La fortaleza oscura -->
+        <g fill="#050505">
+          <rect x="430" y="235" width="580" height="90"/>
+          <path d="M430,235 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v-10 h20 v10 h20 v10 h-580z"/>
+          <rect x="465" y="150" width="54" height="170"/><polygon points="458,152 492,62 526,152"/>
+          <rect x="575" y="185" width="42" height="140"/><polygon points="569,187 596,120 623,187"/>
+          <rect x="655" y="105" width="130" height="220"/><polygon points="648,108 720,0 792,108"/>
+          <polygon points="640,140 655,92 670,140"/><polygon points="770,140 785,92 800,140"/>
+          <rect x="823" y="175" width="42" height="150"/><polygon points="817,177 844,112 871,177"/>
+          <rect x="920" y="140" width="58" height="185"/><polygon points="913,142 949,50 985,142"/>
+        </g>
+        <g class="windows" fill="#ff6a1a">
+          <rect x="487" y="185" width="8" height="16" rx="4"/>
+          <rect x="592" y="215" width="7" height="13" rx="3.5"/>
+          <rect x="700" y="150" width="10" height="22" rx="5"/><rect x="730" y="150" width="10" height="22" rx="5"/>
+          <rect x="714" y="210" width="12" height="26" rx="6"/>
+          <rect x="840" y="205" width="7" height="13" rx="3.5"/>
+          <rect x="944" y="175" width="9" height="18" rx="4.5"/>
+        </g>
+        <path fill="#050505" d="M0,300 L160,230 L280,280 L400,200 L430,290 L1010,290 L1060,220 L1120,285 L1260,225 L1440,280 L1440,320 L0,320Z"/>
       </svg>
     </div>
     <div class="hero__content">
-      <p class="hero__pre reveal">Desde las sombras más profundas del norte…</p>
+      <p class="hero__pre reveal">Desde las fortalezas oscuras del norte…</p>
       <h1 class="hero__title" data-text="Cindy">Cindy</h1>
       <p class="hero__sub reveal">✠ Feliz Cumpleaños ✠</p>
+      <p class="hero__norsk reveal">Gratulerer med dagen</p>
       <p class="hero__tag reveal">Fotógrafa de almas · Guardiana del riff · Persona extraordinaria</p>
       <div class="hero__portrait reveal">
         <img src="fotos/foto_16.jpg" alt="Cindy">
         <span class="hero__portrait-frame"></span>
+        <span class="party-hat" aria-hidden="true"><i>✠</i></span>
       </div>
     </div>
     <a href="#virtudes" class="scroll-down" aria-label="Bajar">
@@ -138,6 +165,30 @@
     </div>
   </section>
 
+  <!-- DIMMU BORGIR -->
+  <section id="fortalezas" class="section fortress">
+    <div class="container">
+      <h2 class="title reveal"><span>Las Fortalezas Oscuras</span></h2>
+      <p class="fortress__intro reveal">
+        <em>Dimmu Borgir</em>: en islandés, <strong>“fortalezas oscuras”</strong>.
+        Desde Noruega, con orquesta, coros y blast beats, es la banda sonora
+        del alma de Cindy. Saca un disco del estante y escucha lo que dice de ella.
+      </p>
+
+      <div class="shelf reveal" id="shelf"></div>
+
+      <div class="turntable reveal" id="turntable">
+        <div class="vinyl" id="vinyl"><div class="vinyl__label"><span id="vinylGlyph">✠</span></div></div>
+        <div class="turntable__info">
+          <p class="turntable__now">Sonando ahora</p>
+          <h3 id="albumTitle">Elige un disco</h3>
+          <p class="turntable__year" id="albumYear">— · —</p>
+          <p class="turntable__note" id="albumNote">Cada álbum guarda un mensaje para ella.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- GALERÍA -->
   <section id="galeria" class="section">
     <div class="container">
@@ -170,21 +221,22 @@
   <section id="setlist" class="section setlist-section">
     <div class="container">
       <div class="poster reveal">
-        <p class="poster__top">Gira mundial · MMXXVI</p>
+        <p class="poster__top">Gira sinfónica mundial · MMXXVI</p>
         <h2 class="poster__band">Cindy</h2>
-        <p class="poster__tour">— Otra Vuelta al Sol Tour —</p>
-        <p class="poster__presents">con la participación especial de todas las personas que la quieren</p>
+        <p class="poster__tour">— Triunfo Eterno Sobre la Oscuridad Tour —</p>
+        <p class="poster__presents">con orquesta, coro sinfónico y todas las personas que la quieren</p>
         <ol class="setlist">
-          <li><span>I.</span> Intro: Despertar entre volcanes</li>
+          <li><span>I.</span> Obertura: Despertar entre volcanes <em>(orquestal)</em></li>
           <li><span>II.</span> Himno a la amistad verdadera</li>
-          <li><span>III.</span> Bajo la luz de los reflectores</li>
-          <li><span>IV.</span> Niebla sobre la catedral</li>
+          <li><span>III.</span> Tormenta helada sobre la catedral</li>
+          <li><span>IV.</span> Bajo la luz roja de los reflectores</li>
           <li><span>V.</span> Cascadas de un corazón noble</li>
-          <li><span>VI.</span> Cuernos arriba hasta el amanecer</li>
-          <li><span>VII.</span> El obturador que captura el alma</li>
-          <li class="encore"><span>Encore</span> Feliz cumpleaños <em>(versión black metal)</em></li>
+          <li><span>VI.</span> Coros desde la fortaleza oscura</li>
+          <li><span>VII.</span> Cuernos arriba hasta el amanecer</li>
+          <li><span>VIII.</span> El obturador que captura el alma</li>
+          <li class="encore"><span>Encore</span> Feliz cumpleaños <em>(versión black metal sinfónico)</em></li>
         </ol>
-        <p class="poster__foot">Entrada: un abrazo · Dress code: negro absoluto</p>
+        <p class="poster__foot">Entrada: un abrazo · Dress code: negro absoluto y corpse paint opcional</p>
       </div>
     </div>
   </section>
@@ -212,6 +264,24 @@
     </div>
   </section>
 
+  <!-- REGALO -->
+  <section id="regalo" class="section">
+    <div class="container narrow center">
+      <h2 class="title reveal"><span>Tu regalo</span></h2>
+      <p class="subtitle reveal">Ábrelo… si te atreves</p>
+      <div class="gift reveal" id="gift" role="button" tabindex="0" aria-label="Abrir regalo">
+        <div class="gift__lid"><span class="gift__bow"></span></div>
+        <div class="gift__box"></div>
+      </div>
+      <div class="coupon" id="coupon">
+        <p class="coupon__top">✠ Vale oficial ✠</p>
+        <h3>Un concierto juntos</h3>
+        <p>Válido por una noche de metal, primera fila, gritos, cuernos arriba y cero arrepentimientos. Bebidas incluidas. 🤘</p>
+        <p class="coupon__foot">No caduca · Intransferible · Firmado en la fortaleza oscura</p>
+      </div>
+    </div>
+  </section>
+
   <!-- CARTA -->
   <section id="carta" class="section letter-section">
     <div class="container narrow">
@@ -220,7 +290,7 @@
         <h2>Querida Cindy:</h2>
         <p>Hoy el mundo celebra que existes, y no es para menos. Eres de esas personas que hacen que todo valga la pena: la que se ríe fuerte, la que escucha bonito, la que no tiene miedo de ser exactamente quien es.</p>
         <p>Tus fotos dicen mucho de ti: sabes encontrar la luz entre la niebla, la belleza en una ruina, la magia en un escenario lleno de humo rojo. Así también eres con la gente: ves lo mejor de cada quien.</p>
-        <p>Que este nuevo año te traiga más volcanes por subir, más mares turquesa, más bandas en primera fila y más momentos que merezcan ser fotografiados. Y que nunca, nunca te falte el metal.</p>
+        <p>Que este nuevo año te traiga más volcanes por subir, más mares turquesa, más bandas en primera fila y más momentos que merezcan ser fotografiados. Que algún día veas a Dimmu Borgir en primera fila, con la orquesta retumbando en el pecho. Y que nunca, nunca te falte el metal.</p>
         <p>Gracias por ser tan buena persona y tan buena amiga.</p>
         <p class="letter__sign">¡Feliz cumpleaños! 🤘🖤<br><span>— Con cariño, Ari</span></p>
       </div>
@@ -228,6 +298,7 @@
   </section>
 
   <footer class="footer">
+    <p class="footer__norsk">Gratulerer med dagen, Cindy</p>
     <p>Hecho a mano, con cariño y a todo volumen · <span class="footer__horns">🤘</span></p>
     <p class="footer__small">Todas las fotografías son obra de Cindy.</p>
   </footer>

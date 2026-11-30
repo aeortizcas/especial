@@ -1,0 +1,282 @@
+/* =========================================================
+   Dimmu Borgir · fortaleza, relámpagos y discos
+   ========================================================= */
+.hero__mountains { height: 38vh; }
+.hero__mountains .windows rect { animation: candleWin 3s infinite alternate; filter: drop-shadow(0 0 6px #ff6a1a); }
+.hero__mountains .windows rect:nth-child(2n) { animation-delay: 1.3s; }
+.hero__mountains .windows rect:nth-child(3n) { animation-delay: .6s; }
+@keyframes candleWin { 0% { opacity: .9; } 40% { opacity: .5; } 60% { opacity: 1; } 100% { opacity: .65; } }
+
+.lightning {
+  position: absolute; inset: 0; z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,210,255,.55), rgba(120,130,200,.15) 50%, transparent 75%);
+  opacity: 0;
+}
+.lightning.flash { animation: flash .9s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 8% { opacity: 1; } 16% { opacity: .2; } 24% { opacity: .9; } 100% { opacity: 0; } }
+
+.hero__norsk {
+  font-family: var(--frak);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--silver);
+  margin-top: .3rem;
+  opacity: .85;
+}
+
+.fortress { background: linear-gradient(to bottom, transparent, rgba(20,20,40,.35), transparent); }
+.fortress__intro { text-align: center; max-width: 720px; margin: 0 auto 3rem; font-size: 1.3rem; color: var(--bone); }
+.fortress__intro em { font-family: var(--frak); font-style: normal; font-size: 1.4em; color: var(--silver); }
+.fortress__intro strong { color: var(--blood-bright); font-weight: 600; }
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1.2rem;
+  padding: 1.5rem;
+  border-bottom: 10px solid #1d140e;
+  background: linear-gradient(to bottom, transparent 85%, rgba(0,0,0,.6));
+  margin-bottom: 3rem;
+}
+.album {
+  aspect-ratio: 1;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid #2c2c30;
+  padding: .7rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: left;
+  font-family: var(--cinzel);
+  color: var(--bone);
+  box-shadow: 0 10px 25px rgba(0,0,0,.7);
+  transition: transform .4s, box-shadow .4s;
+  overflow: hidden;
+}
+.album:hover, .album:focus-visible { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 20px 40px rgba(0,0,0,.9), 0 0 25px rgba(196,22,28,.35); outline: none; }
+.album.active { transform: translateY(-14px); box-shadow: 0 0 0 2px var(--blood-bright), 0 0 40px rgba(196,22,28,.6); }
+.album__glyph {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 3.2rem;
+  opacity: .35;
+  text-shadow: 0 0 20px currentColor;
+}
+.album__title { position: relative; font-size: .72rem; font-weight: 700; letter-spacing: .06em; line-height: 1.25; text-transform: uppercase; }
+.album__year { position: relative; font-size: .7rem; color: var(--fog); letter-spacing: .2em; }
+
+.turntable {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 2.5rem;
+  padding: 2rem;
+  background: linear-gradient(145deg, #141416, #08080a);
+  border: 1px solid #26262a;
+  max-width: 820px; margin: 0 auto;
+}
+.vinyl {
+  width: 220px; height: 220px; max-width: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 22%, rgba(255,255,255,.04) 22.5% 23%, transparent 23.5%),
+    repeating-radial-gradient(circle, #0a0a0a 0 2px, #161616 2px 3px);
+  box-shadow: 0 0 0 4px #000, 0 15px 40px rgba(0,0,0,.9);
+  display: grid; place-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.vinyl::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 10%, rgba(255,255,255,.08) 15%, transparent 20% 60%, rgba(255,255,255,.06) 65%, transparent 70%);
+}
+.vinyl.spin { animation: spin 1.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.vinyl__label {
+  width: 36%; height: 36%; border-radius: 50%;
+  background: radial-gradient(circle, #000 0 6%, var(--blood) 7% 100%);
+  display: grid; place-items: center;
+  font-size: 1.6rem; color: var(--bone);
+  border: 2px solid #3a0000;
+}
+.turntable__info { flex: 1 1 280px; }
+.turntable__now { font-family: var(--cinzel); font-size: .75rem; letter-spacing: .4em; text-transform: uppercase; color: var(--blood-bright); }
+.turntable__info h3 { font-family: var(--cinzel); font-weight: 900; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.2; margin: .4rem 0; }
+.turntable__year { color: var(--fog); font-family: var(--cinzel); letter-spacing: .2em; margin-bottom: .8rem; }
+.turntable__note { font-style: italic; font-size: 1.25rem; }
+.turntable__note.pop { animation: notePop .6s ease; }
+@keyframes notePop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.footer__norsk { font-family: var(--frak); font-size: 1.8rem; color: var(--bone); margin-bottom: .5rem; }
+
+/* =========================================================
+   ¡Fiesta! Globos, banderines, gorrito, pastel y regalo
+   ========================================================= */
+.garland {
+  position: absolute; top: 0; left: 0; right: 0;
+  z-index: 4;
+  display: flex; justify-content: center;
+  padding: 0 .5rem;
+  pointer-events: none;
+}
+.garland::before {
+  content: ""; position: absolute; left: 2%; right: 2%; top: 0; height: 26px;
+  border-bottom: 2px solid #4a4a4e;
+  border-radius: 0 0 50% 50%;
+}
+.pennant {
+  position: relative;
+  width: clamp(18px, 4.6vw, 52px);
+  height: clamp(26px, 6.4vw, 70px);
+  margin-top: calc(10px + var(--dy, 0px));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  display: flex; justify-content: center;
+  padding-top: 4px;
+  font-family: var(--cinzel); font-weight: 900;
+  font-size: clamp(.6rem, 2vw, 1.4rem);
+  color: var(--bone);
+  transform-origin: top center;
+  animation: sway 3s ease-in-out infinite alternate;
+}
+.pennant.gap { visibility: hidden; width: clamp(8px, 2vw, 24px); }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+.balloons { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.balloon {
+  position: absolute;
+  bottom: -180px;
+  width: var(--s, 60px);
+  height: calc(var(--s, 60px) * 1.22);
+  border-radius: 50% 50% 48% 52% / 58% 58% 42% 42%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55) 0 6%, transparent 18%), var(--c);
+  box-shadow: inset -8px -10px 18px rgba(0,0,0,.45);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: rise var(--t, 14s) linear forwards, bob 2.6s ease-in-out infinite alternate;
+}
+.balloon::before {
+  content: ""; position: absolute; top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-width: 0 5px 8px;
+  border-color: transparent transparent var(--c);
+}
+.balloon::after {
+  content: ""; position: absolute; top: calc(100% + 8px); left: 50%;
+  width: 1px; height: 90px;
+  background: linear-gradient(rgba(200,200,200,.6), transparent);
+}
+.balloon span {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--cinzel); font-weight: 900;
+  font-size: calc(var(--s, 60px) * .32);
+  color: rgba(255,255,255,.75);
+}
+.balloon.popped { animation: pop .25s forwards; pointer-events: none; }
+@keyframes rise { to { transform: translateY(calc(-100vh - 360px)); } }
+@keyframes bob { from { margin-left: -12px; } to { margin-left: 12px; } }
+@keyframes pop { to { transform: scale(1.6); opacity: 0; } }
+
+.hero__portrait { overflow: visible; }
+.party-hat {
+  position: absolute;
+  top: -80px; left: 50%;
+  width: 70px; height: 92px;
+  margin-left: -20px;
+  background: repeating-linear-gradient(135deg, var(--blood) 0 12px, #111 12px 24px);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  z-index: 3;
+  display: grid; place-items: end center;
+  padding-bottom: 8px;
+  color: var(--bone);
+  font-size: 1.1rem;
+  transform-origin: bottom center;
+  animation: hatWiggle 2.5s ease-in-out infinite;
+}
+.party-hat i { font-style: normal; }
+.party-hat::after {
+  content: ""; position: absolute; top: -8px; left: 50%;
+  width: 18px; height: 18px; border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #fff, var(--silver));
+}
+@keyframes hatWiggle { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(6deg); } }
+
+/* Pastel más festivo */
+.cake__layer--mid {
+  background:
+    radial-gradient(circle, #e9e4d8 1.5px, transparent 2px) 0 0 / 22px 18px,
+    radial-gradient(circle, #c4161c 1.5px, transparent 2px) 11px 9px / 22px 18px,
+    linear-gradient(#141414, #0a0a0a);
+}
+.cake__layer--bottom {
+  background:
+    radial-gradient(circle, #c0c0c0 1.5px, transparent 2px) 5px 5px / 26px 20px,
+    radial-gradient(circle, #f4c76b 1.5px, transparent 2px) 18px 14px / 26px 20px,
+    linear-gradient(#121212, #070707);
+}
+.cake::before, .cake::after {
+  content: "🎉";
+  position: absolute; bottom: 30px;
+  font-size: 2.4rem;
+  animation: bounce 1.4s ease-in-out infinite;
+}
+.cake::before { left: -70px; }
+.cake::after { right: -70px; transform: scaleX(-1); animation-delay: .7s; }
+@keyframes bounce { 50% { translate: 0 -12px; } }
+
+.gift { width: 170px; margin: 3rem auto 0; cursor: pointer; position: relative; outline: none; }
+.gift__box {
+  height: 130px;
+  background:
+    linear-gradient(90deg, transparent 42%, #c4161c 42% 58%, transparent 58%),
+    linear-gradient(#1a1a1d, #0b0b0d);
+  border: 1px solid #333;
+}
+.gift__lid {
+  height: 34px; width: 112%; margin-left: -6%;
+  background:
+    linear-gradient(90deg, transparent 43%, #c4161c 43% 57%, transparent 57%),
+    linear-gradient(#26262a, #141416);
+  border: 1px solid #3a3a3e;
+  position: relative;
+  transition: transform .8s cubic-bezier(.3,1.6,.5,1);
+}
+.gift__bow { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 70px; height: 34px; }
+.gift__bow::before, .gift__bow::after {
+  content: ""; position: absolute; top: 0;
+  width: 32px; height: 30px;
+  border: 7px solid #c4161c;
+  border-radius: 50% 50% 10% 50%;
+}
+.gift__bow::before { left: 0; transform: rotate(-20deg); }
+.gift__bow::after { right: 0; transform: rotate(20deg) scaleX(-1); }
+.gift:not(.open) { animation: shake 2.4s infinite; }
+@keyframes shake { 0%, 80%, 100% { rotate: 0deg; } 84% { rotate: -6deg; } 88% { rotate: 6deg; } 92% { rotate: -4deg; } 96% { rotate: 3deg; } }
+.gift.open .gift__lid { transform: translate(-40px, -70px) rotate(-35deg); }
+
+.coupon {
+  max-width: 520px; margin: 2.5rem auto 0;
+  padding: 2rem 1.5rem;
+  border: 2px dashed var(--blood-bright);
+  background: radial-gradient(ellipse at top, rgba(139,0,0,.25), transparent 70%), #0c0c0c;
+  opacity: 0; transform: scale(.6) rotate(-6deg);
+  transition: opacity .8s, transform .8s cubic-bezier(.3,1.6,.5,1);
+  pointer-events: none;
+}
+.coupon.show { opacity: 1; transform: none; pointer-events: auto; }
+.coupon__top, .coupon__foot { font-family: var(--cinzel); letter-spacing: .3em; text-transform: uppercase; font-size: .7rem; color: var(--fog); }
+.coupon h3 { font-family: var(--frak); font-weight: 400; font-size: 2.6rem; margin: .5rem 0; color: var(--bone); text-shadow: 0 0 20px rgba(196,22,28,.6); }
+.coupon p { margin-bottom: .8rem; }
+
+@media (max-width: 640px) {
+  .cake::before { left: -24px; font-size: 1.7rem; }
+  .cake::after { right: -24px; font-size: 1.7rem; }
+  .party-hat { width: 54px; height: 72px; top: -62px; margin-left: -14px; }
+  .vinyl { width: 180px; height: 180px; }
+  .turntable { padding: 1.5rem 1rem; }
+}
+
+/* Espacio para banderines y gorrito */
+.hero { padding-top: 8.5rem; }
+.hero__portrait { margin-top: 5.5rem; }
+.shelf { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
+.cake { margin-top: 8.5rem; }
