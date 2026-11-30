@@ -50,7 +50,7 @@ const REASONS = [
 // =========================================================
 (() => {
   const g = $('#garland'), text = 'FELIZ CUMPLEAÑOS';
-  const colors = ['#ff4d8d', '#ffb3cf', '#e6b450', '#ff2e7e', '#ff8ab5'];
+  const colors = ['#ff2e9a', '#2ef2ff', '#ffe14d', '#9b5cff', '#b6ff3b'];
   const mid = (text.length - 1) / 2;
   [...text].forEach((ch, i) => {
     const p = document.createElement('span');
@@ -66,7 +66,7 @@ const REASONS = [
 // =========================================================
 // Texto que se escribe solo
 // =========================================================
-const PHRASES = ['Eres un tesoro 💎', 'Hoy brillas en 24K ✨', 'Que nunca te falte una sonrisa 😊', 'Te mereces el mundo entero 🌎', '¡A bailar Uptown Funk! 🕺'];
+const PHRASES = ['Baila, corazón 💃', 'Hoy la pista es tuya 🪩', 'Eres un tesoro 💎', 'Hoy brillas en 24K ✨', 'Que nunca te falte una sonrisa 😊', 'Te mereces el mundo entero 🌎', '¡A bailar Uptown Funk! 🕺'];
 (function typer() {
   const el = $('#typed');
   let p = 0, i = 0, del = false;
@@ -243,7 +243,7 @@ let W, H, DPR = 1, P = [];
 function resize() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; }
 resize(); addEventListener('resize', resize);
 
-const PINKS = ['#ff4d8d', '#ff2e7e', '#ff8ab5', '#ffc2d9', '#c2185b', '#e6b450', '#ffffff'];
+const PINKS = ['#ff2e9a', '#ff8fd0', '#2ef2ff', '#b6ff3b', '#ffe14d', '#9b5cff', '#ffffff'];
 function heartPath(c, s) {
   c.beginPath();
   c.moveTo(0, s * .3);
@@ -264,7 +264,7 @@ const sparkle = (x, y, n = 20) => { for (let i = 0; i < n; i++) add('spark', x, 
 const gold = (x, y, n = 40) => { for (let i = 0; i < n; i++) add('conf', x + rand(-60, 60), y, { vx: rand(-1, 1) * DPR, vy: rand(1, 4) * DPR, c: pick(['#e6b450', '#ffd86b', '#f7e08a', '#c9952e']), s: rand(5, 10) * DPR, g: .08 * DPR, decay: .004 }); };
 
 // Corazones flotando de fondo
-for (let i = 0; i < 24; i++) P.push({ kind: 'bg', x: rand(0, 1), y: rand(0, 1), s: rand(8, 22), sp: rand(.0004, .0012), w: rand(0, 6), c: pick(['#ff8ab5', '#ffc2d9', '#ff4d8d']), a: rand(.15, .4) });
+for (let i = 0; i < 24; i++) P.push({ kind: 'bg', x: rand(0, 1), y: rand(0, 1), s: rand(8, 22), sp: rand(.0004, .0012), w: rand(0, 6), c: pick(['#ff2e9a', '#2ef2ff', '#9b5cff', '#ff8fd0']), a: rand(.12, .3) });
 
 // Rastro de corazoncitos al mover el mouse
 let lastTrail = 0;
@@ -305,7 +305,7 @@ requestAnimationFrame(loop);
 // Globos de corazón
 // =========================================================
 const balloonBox = $('#balloons');
-const BALLOON_COLORS = ['#ff4d8d', '#ff2e7e', '#ff8ab5', '#ffc2d9', '#e6b450', '#c2185b', '#ffffff'];
+const BALLOON_COLORS = ['#ff2e9a', '#ff8fd0', '#2ef2ff', '#b6ff3b', '#ffe14d', '#9b5cff', '#ffffff'];
 let balloonsOn = false;
 function spawnBalloon() {
   if (document.hidden || balloonBox.children.length > 16) return;
@@ -341,119 +341,266 @@ function startBalloons() {
 }
 
 // =========================================================
-// Música: "Feliz cumpleaños" en cajita musical con groove suave
+// Música: "Feliz cumpleaños" en versión electropop (4/4, 118 BPM)
+// bombo a negras, bajo a contratiempo, arpegio, pad y lead synth
 // =========================================================
-let ac = null, master = null, rev = null, playing = false, loopT = null;
+let ac = null, master = null, rev = null, dly = null, pump = null, playing = false, loopT = null, beatTimers = [];
 const midi = m => 440 * Math.pow(2, (m - 69) / 12);
-const BEAT = 0.5;
-// Fa mayor, 3/4
+const BPM = 118, BEAT = 60 / BPM;
+// [inicio en tiempos, duración, nota]: entra en el tiempo 7 (anacrusa) tras 2 compases de intro
 const MEL = [
-  [72, .75], [72, .25], [74, 1], [72, 1], [77, 1], [76, 2],
-  [72, .75], [72, .25], [74, 1], [72, 1], [79, 1], [77, 2],
-  [72, .75], [72, .25], [84, 1], [81, 1], [77, 1], [76, 1], [74, 1],
-  [82, .75], [82, .25], [81, 1], [77, 1], [79, 1], [77, 3],
+  [7, .75, 72], [7.75, .25, 72], [8, 1, 74], [9, 1, 72], [10, 1, 77], [11, 3, 76],
+  [15, .75, 72], [15.75, .25, 72], [16, 1, 74], [17, 1, 72], [18, 1, 79], [19, 3, 77],
+  [23, .75, 72], [23.75, .25, 72], [24, 1, 84], [25, 1, 81], [26, 1, 77], [27, 1, 76], [28, 3, 74],
+  [31, .75, 82], [31.75, .25, 82], [32, 1, 81], [33, 1, 77], [34, 1, 79], [35, 4, 77],
 ];
-const TOTAL = MEL.reduce((s, [, b]) => s + b, 0);
-const F = [53, 57, 60, 65], C7 = [48, 55, 58, 64], Bb = [46, 58, 62, 65];
-const HARM = [[0, 1, F], [1, 3, F], [4, 3, C7], [7, 3, C7], [10, 3, F], [13, 3, F], [16, 3, Bb], [19, 2, F], [21, 1, C7], [22, 3, F]];
+const LOOP = 40;
+const F = [53, 57, 60, 65], C7 = [48, 55, 58, 64], Bb = [46, 53, 58, 62];
+// acorde por compás (4 tiempos); un par = dos acordes de 2 tiempos
+const BARS = [F, Bb, F, C7, C7, F, F, Bb, [F, C7], F];
 
 function initAudio() {
   ac = new (window.AudioContext || window.webkitAudioContext)();
-  master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-  const len = ac.sampleRate * 2.2, imp = ac.createBuffer(2, len, ac.sampleRate);
+  master = ac.createGain(); master.gain.value = 0;
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+  master.connect(comp); comp.connect(ac.destination);
+  const len = ac.sampleRate * 1.8, imp = ac.createBuffer(2, len, ac.sampleRate);
   for (let ch = 0; ch < 2; ch++) { const d = imp.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
   rev = ac.createConvolver(); rev.buffer = imp;
-  const wet = ac.createGain(); wet.gain.value = .35; rev.connect(wet); wet.connect(master);
+  const wet = ac.createGain(); wet.gain.value = .25; rev.connect(wet); wet.connect(master);
+  // delay a corchea con puntillo
+  dly = ac.createDelay(1); dly.delayTime.value = BEAT * .75;
+  const fb = ac.createGain(); fb.gain.value = .32; const dw = ac.createGain(); dw.gain.value = .22;
+  dly.connect(fb); fb.connect(dly); dly.connect(dw); dw.connect(master);
+  // bus "sidechain": lo melódico se agacha en cada bombo
+  pump = ac.createGain(); pump.gain.value = 1; pump.connect(master);
 }
-function send(node, wet = .6) { node.connect(master); const w = ac.createGain(); w.gain.value = wet; node.connect(w); w.connect(rev); }
-
-// Campanita de cajita musical (sinusoides con armónicos)
-function bell(m, t, vol = .16, dec = 1.4) {
-  [[1, 1], [2, .35], [3, .12], [4.2, .06]].forEach(([mul, a]) => {
+function send(node, { wet = .3, delay = 0, bus = pump } = {}) {
+  node.connect(bus);
+  if (wet) { const w = ac.createGain(); w.gain.value = wet; node.connect(w); w.connect(rev); }
+  if (delay) { const d = ac.createGain(); d.gain.value = delay; node.connect(d); d.connect(dly); }
+}
+let noiseBuf = null;
+function noise() {
+  if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = ac.createBufferSource(); s.buffer = noiseBuf; return s;
+}
+function kick(t, vol = .9) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .4);
+  pump.gain.setValueAtTime(.45, t); pump.gain.linearRampToValueAtTime(1, t + BEAT * .8);
+}
+function clap(t, vol = .35) {
+  [0, .012, .024].forEach(off => {
+    const s = noise(), f = ac.createBiquadFilter(), g = ac.createGain();
+    f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 1.2;
+    g.gain.setValueAtTime(vol, t + off); g.gain.exponentialRampToValueAtTime(.001, t + off + .14);
+    s.connect(f); f.connect(g); send(g, { wet: .35, bus: master }); s.start(t + off, rand(0, .5)); s.stop(t + off + .16);
+  });
+}
+function hat(t, open = false, vol = .09) {
+  const s = noise(), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'highpass'; f.frequency.value = 8000;
+  const d = open ? .22 : .04;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t, rand(0, .5)); s.stop(t + d + .02);
+}
+function synthBass(m, t, dur, vol = .2) {
+  const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+  o.type = 'sawtooth'; o.frequency.value = midi(m - 12);
+  f.type = 'lowpass'; f.Q.value = 8; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(220, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(f); f.connect(g); send(g, { wet: 0 }); o.start(t); o.stop(t + dur + .02);
+}
+function pad(notes, t, dur, vol = .03) {
+  notes.forEach(n => [-7, 7].forEach(det => {
+    const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.value = midi(n + 12); o.detune.value = det;
+    f.type = 'lowpass'; f.frequency.value = 1800;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .25); g.gain.setValueAtTime(vol, t + dur - .1); g.gain.linearRampToValueAtTime(0, t + dur + .2);
+    o.connect(f); f.connect(g); send(g, { wet: .5 }); o.start(t); o.stop(t + dur + .25);
+  }));
+}
+function pluck(m, t, vol = .06) {
+  const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+  o.type = 'square'; o.frequency.value = midi(m);
+  f.type = 'lowpass'; f.frequency.setValueAtTime(4000, t); f.frequency.exponentialRampToValueAtTime(500, t + .15);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+  o.connect(f); f.connect(g); send(g, { wet: .2, delay: .5 }); o.start(t); o.stop(t + .2);
+}
+function lead(m, t, dur, vol = .11) {
+  const g = ac.createGain(), f = ac.createBiquadFilter();
+  f.type = 'lowpass'; f.frequency.value = 3200; f.Q.value = 2;
+  const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 5.5; vg.gain.value = 6;
+  vib.connect(vg);
+  [['square', 0], ['sawtooth', 8]].forEach(([type, det]) => {
+    const o = ac.createOscillator(); o.type = type; o.frequency.value = midi(m); o.detune.value = det;
+    vg.connect(o.detune); o.connect(f); o.start(t); o.stop(t + dur + .3);
+  });
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02);
+  g.gain.setValueAtTime(vol * .8, t + Math.max(.05, dur - .05)); g.gain.linearRampToValueAtTime(0, t + dur + .2);
+  f.connect(g); send(g, { wet: .35, delay: .35 }); vib.start(t); vib.stop(t + dur + .3);
+}
+// campanita para efectos (clics, globos)
+function bell(m, t, vol = .12, dec = 1) {
+  [[1, 1], [2, .35], [3, .12]].forEach(([mul, a]) => {
     const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = midi(m) * mul;
     const g = ac.createGain();
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + .005);
     g.gain.exponentialRampToValueAtTime(.0001, t + dec / mul);
-    o.connect(g); send(g, .5); o.start(t); o.stop(t + dec + .05);
+    o.connect(g); send(g, { wet: .4, delay: .3, bus: master }); o.start(t); o.stop(t + dec + .05);
   });
 }
-// Piano eléctrico suave para acordes
-function keys(notes, t, dur, vol = .045) {
-  notes.forEach(n => {
-    const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = midi(n);
-    const trem = ac.createOscillator(); trem.frequency.value = 5;
-    const tg = ac.createGain(); tg.gain.value = vol * .25; trem.connect(tg);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02);
-    g.gain.exponentialRampToValueAtTime(vol * .3, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .2);
-    tg.connect(g.gain);
-    o.connect(g); send(g, .4); o.start(t); o.stop(t + dur + .25); trem.start(t); trem.stop(t + dur + .25);
-  });
+function riser(t, dur) {
+  const s = noise(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.loop = true; f.type = 'bandpass'; f.Q.value = 3;
+  f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(9000, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur);
 }
-function bass(m, t, dur) {
-  const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = midi(m - 12);
-  const g = ac.createGain(); g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.01, t + dur);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05);
-}
-let noiseBuf = null;
-function snap(t, vol = .12) {
-  if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate * .2, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-  const s = ac.createBufferSource(); s.buffer = noiseBuf;
-  const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 2;
-  const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .08);
-  s.connect(f); f.connect(g); send(g, .3); s.start(t); s.stop(t + .1);
-}
+
+let loopCount = 0;
 function song() {
-  const t0 = ac.currentTime + .2, at = b => t0 + b * BEAT;
-  let b = 0;
-  MEL.forEach(([m, d]) => { bell(m, at(b)); b += d; });
-  HARM.forEach(([s, d, n]) => {
-    keys(n.slice(1).map(x => x + 12), at(s), d * BEAT);
-    for (let k = 0; k < d; k++) {
-      bass(k === 0 ? n[0] : n[0] + 7, at(s + k), BEAT * .9);
-      if (k > 0) snap(at(s + k));
+  const t0 = ac.currentTime + .15, at = b => t0 + b * BEAT;
+  const intro = loopCount === 0;
+  beatTimers = [];
+  BARS.forEach((ch, bar) => {
+    const split = Array.isArray(ch[0]);
+    for (let k = 0; k < 4; k++) {
+      const b = bar * 4 + k;
+      const chord = split ? ch[k < 2 ? 0 : 1] : ch;
+      const root = chord[0];
+      if (!(intro && bar < 1)) {
+        kick(at(b));
+        if (k % 2 === 1) clap(at(b));
+        hat(at(b + .5), true);
+        hat(at(b + .25), false, .05); hat(at(b + .75), false, .05);
+      } else hat(at(b + .5), false, .06);
+      // bajo a contratiempo
+      synthBass(root, at(b + .5), BEAT * .45);
+      if (k === 3) synthBass(root + 12, at(b + .75), BEAT * .2, .14);
+      // arpegio en semicorcheas
+      const arp = [...chord.slice(1).map(n => n + 12), chord[1] + 24];
+      for (let s = 0; s < 4; s++) pluck(arp[(b * 4 + s) % arp.length] + (s === 3 ? 12 : 0), at(b + s * .25), .035);
+      // pulso visual sincronizado
+      beatTimers.push(setTimeout(() => onBeat(b, k), Math.max(0, (at(b) - ac.currentTime) * 1000)));
     }
+    if (!split) pad(ch, at(bar * 4), BEAT * 4);
+    else { pad(ch[0], at(bar * 4), BEAT * 2); pad(ch[1], at(bar * 4 + 2), BEAT * 2); }
   });
-  // Brillitos al final
-  [84, 89, 93, 96].forEach((m, i) => bell(m, at(TOTAL - 1 + i * .15), .08));
-  loopT = setTimeout(() => { if (playing) song(); }, (TOTAL * BEAT + 2) * 1000);
+  if (intro) riser(at(4), BEAT * 3);
+  MEL.forEach(([s, d, m]) => { lead(m, at(s), d * BEAT * .92); if (loopCount % 2) lead(m + 12, at(s), d * BEAT * .92, .04); });
+  [84, 89, 93, 96].forEach((m, i) => pluck(m, at(LOOP - 1 + i * .25), .05));
+  loopCount++;
+  loopT = setTimeout(() => { if (playing) song(); }, LOOP * BEAT * 1000 - 120);
 }
+
+// ---------- Efectos de sonido ----------
 function chime(seed = 0) {
   if (!ac || !playing) return;
   const t = ac.currentTime + .01, base = [72, 74, 76, 77, 79, 81, 84][seed % 7];
-  [0, 4, 7, 12].forEach((iv, i) => bell(base + iv, t + i * .07, .09, 1));
+  [0, 4, 7, 12].forEach((iv, i) => bell(base + iv, t + i * .07, .08, .8));
 }
 function fanfare() {
   if (!ac || !playing) return;
   const t = ac.currentTime + .01;
-  [77, 81, 84, 89].forEach((m, i) => bell(m, t + i * .09, .12, 1.6));
-  keys([65, 69, 72, 77], t, 1.2, .05);
+  [77, 81, 84, 89].forEach((m, i) => bell(m, t + i * .09, .1, 1.4));
+  pad([65, 69, 72, 77], t, 1.2, .03);
 }
 function popSound() {
   if (!ac || !playing) return;
-  snap(ac.currentTime, .3);
-  bell(96, ac.currentTime + .02, .05, .4);
+  const t = ac.currentTime, s = noise(), g = ac.createGain();
+  g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.001, t + .08);
+  s.connect(g); g.connect(master); s.start(t); s.stop(t + .1);
+  bell(96, t + .02, .05, .4);
 }
 function startMusic() {
   if (!ac) initAudio();
   ac.resume();
   master.gain.cancelScheduledValues(ac.currentTime);
   master.gain.setValueAtTime(master.gain.value, ac.currentTime);
-  master.gain.linearRampToValueAtTime(.9, ac.currentTime + 1);
-  playing = true; clearTimeout(loopT); song();
+  master.gain.linearRampToValueAtTime(.85, ac.currentTime + .8);
+  playing = true; clearTimeout(loopT); loopCount = 0; song();
+  stopIdleBeat();
   $('#soundToggle').classList.add('playing');
 }
 function stopMusic() {
   playing = false; clearTimeout(loopT);
+  beatTimers.forEach(clearTimeout); beatTimers = [];
   if (ac) {
     master.gain.cancelScheduledValues(ac.currentTime);
     master.gain.setValueAtTime(master.gain.value, ac.currentTime);
     master.gain.linearRampToValueAtTime(0, ac.currentTime + .6);
     setTimeout(() => { if (!playing) ac.suspend(); }, 700);
   }
+  startIdleBeat();
   $('#soundToggle').classList.remove('playing');
 }
 $('#soundToggle').addEventListener('click', () => (playing ? stopMusic() : startMusic()));
+
+// =========================================================
+// Pista de baile: todo se mueve al ritmo
+// =========================================================
+const NEON = ['#ff2e9a', '#2ef2ff', '#b6ff3b', '#ffe14d', '#9b5cff', '#ff8fd0'];
+const floorEl = $('#dancefloor'), eqEl = $('#eqwall');
+const tiles = [], eqBars = [];
+for (let i = 0; i < 24; i++) { const t = document.createElement('i'); floorEl.appendChild(t); tiles.push(t); }
+for (let i = 0; i < 26; i++) { const b = document.createElement('i'); eqEl.appendChild(b); eqBars.push(b); }
+let kOff = null;
+function onBeat(b = 0, k = 0) {
+  const root = document.documentElement;
+  root.classList.add('k');
+  clearTimeout(kOff); kOff = setTimeout(() => root.classList.remove('k'), 110);
+  // baldosas: un patrón distinto por compás
+  const pat = Math.floor(b / 4) % 4;
+  tiles.forEach((t, i) => {
+    const x = i % 8, y = Math.floor(i / 8);
+    let on;
+    if (pat === 0) on = (x + y + k) % 2 === 0;
+    else if (pat === 1) on = Math.abs(x - 3.5) <= k + .5;
+    else if (pat === 2) on = (x + k * 2) % 8 < 2 || y === k % 3;
+    else on = Math.random() < .45;
+    t.style.setProperty('--c', on ? NEON[(i + b) % NEON.length] : '#2a0f3d');
+    t.style.setProperty('--on', on ? 1 : 0);
+  });
+  eqBars.forEach((bar, i) => {
+    const c = Math.abs(i - 12.5) / 12.5;
+    bar.style.setProperty('--h', `${Math.round(rand(15, 100) * (1 - c * .6) * (k % 2 ? .75 : 1))}%`);
+  });
+  if (document.body.classList.contains('fiesta') && k === 0 && !document.hidden) {
+    confetti(rand(innerWidth * .1, innerWidth * .9), -10, 25);
+  }
+}
+// Sin música la pista sigue latiendo suave
+let idle = null, idleN = 0;
+function startIdleBeat() { if (!idle) idle = setInterval(() => { onBeat(idleN, idleN % 4); idleN++; }, BEAT * 1000); }
+function stopIdleBeat() { clearInterval(idle); idle = null; }
+startIdleBeat();
+
+const bigheart = $('#bigheart');
+bigheart.addEventListener('click', () => {
+  bigheart.classList.remove('wiggle'); void bigheart.offsetWidth; bigheart.classList.add('wiggle');
+  const r = bigheart.getBoundingClientRect();
+  hearts(r.left + r.width / 2, r.top + r.height / 2, 40);
+  sparkle(r.left + r.width / 2, r.top + r.height / 2, 25);
+  if (!playing) { try { startMusic(); } catch (_) { /* sin audio */ } } else chime(Math.floor(rand(0, 7)));
+});
+bigheart.addEventListener('animationend', e => { if (e.animationName === 'wiggle') bigheart.classList.remove('wiggle'); });
+
+const fiestaBtn = $('#fiestaBtn');
+fiestaBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('fiesta');
+  fiestaBtn.textContent = on ? '✨ Bajarle tantito ✨' : '💃 ¡Que empiece la fiesta! 🕺';
+  if (on) {
+    if (!playing) { try { startMusic(); } catch (_) { /* sin audio */ } }
+    confetti(innerWidth * .2, innerHeight * .6, 150);
+    confetti(innerWidth * .8, innerHeight * .6, 150);
+    for (let i = 0; i < 8; i++) setTimeout(spawnBalloon, i * 150);
+    fanfare();
+  }
+});
 
 // =========================================================
 // Sobre de entrada
